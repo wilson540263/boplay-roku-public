@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MainScene" extends="Scene">
+  <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+  <interface>
+    <field id="backendBaseUrl" type="string" />
+  </interface>
+  <children>
+    <Rectangle id="bg" width="1920" height="1080" color="0E1117FF" />
+
+    <Label id="title" translation="[60,50]" width="800" height="50"
+      text="BOPlay TV7" horizAlign="left" vertAlign="center"
+      color="F8FAFCFF" font="font:LargeBoldSystemFont" />
+
+    <Label id="subtitle" translation="[60,95]" width="1000" height="40"
+      text="Canales en vivo" color="94A3B8FF" font="font:MediumSystemFont" />
+
+    <Rectangle id="listPanel" translation="[40,150]" width="680" height="860" color="111827FF" />
+    <MarkupList id="channelList" translation="[60,180]" itemSize="[640,44]" />
+
+    <Rectangle id="videoPanel" translation="[760,150]" width="1120" height="860" color="020617FF" />
+    <Video id="video" translation="[780,190]" width="1080" height="608" />
+
+    <Label id="status" translation="[780,825]" width="1080" height="40"
+      text="Cargando canales..." color="CBD5E1FF" font="font:MediumSystemFont" />
+
+    <Label id="hint" translation="[780,875]" width="1080" height="80"
+      text="OK: reproducir  |  Back: salir" color="64748BFF" font="font:SmallSystemFont" />
+
+    <Timer id="heartbeatTimer" repeat="true" duration="15" />
+    <ApiTask id="apiTask" />
+  </children>
+</component>
